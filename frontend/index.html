@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatial Transcriptomics Analyzer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-dna"></i> Spatial Transcriptomics Analyzer</h1>
+            <p>Upload your .h5ad files for comprehensive quality control and highly variable gene analysis</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <div id="upload-section" class="section">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Upload your .h5ad file</h3>
+                        <p>Drag and drop your file here or click to browse</p>
+                        <input type="file" id="file-input" accept=".h5ad" hidden>
+                        <button class="btn btn-primary" id="browse-btn">Browse Files</button>
+                    </div>
+                </div>
+                
+                <div id="upload-progress" class="progress-container" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="upload-progress-fill"></div>
+                    </div>
+                    <p id="upload-status">Uploading...</p>
+                </div>
+            </div>
+
+            <!-- Analysis Configuration -->
+            <div id="config-section" class="section" style="display: none;">
+                <h2><i class="fas fa-cogs"></i> Analysis Configuration</h2>
+                <div class="config-form">
+                    <label for="hvg-count">Number of Highly Variable Genes (HVGs):</label>
+                    <input type="number" id="hvg-count" value="300" min="50" max="1000">
+                    <button class="btn btn-success" id="start-analysis-btn">Start Analysis</button>
+                </div>
+            </div>
+
+            <!-- Analysis Progress -->
+            <div id="analysis-section" class="section" style="display: none;">
+                <h2><i class="fas fa-chart-line"></i> Analysis Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="analysis-progress-fill"></div>
+                    </div>
+                    <p id="analysis-status">Processing...</p>
+                </div>
+            </div>
+
+            <!-- Results Dashboard -->
+            <div id="results-section" class="section" style="display: none;">
+                <h2><i class="fas fa-chart-bar"></i> Analysis Results</h2>
+                
+                <!-- File Info -->
+                <div class="results-grid">
+                    <div class="info-card">
+                        <h3>Dataset Information</h3>
+                        <div id="file-info">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- QC Statistics -->
+                    <div class="info-card">
+                        <h3>Quality Control Metrics</h3>
+                        <div id="qc-stats">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- HVG Statistics -->
+                    <div class="info-card">
+                        <h3>Highly Variable Genes</h3>
+                        <div id="hvg-stats">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- PCA Statistics -->
+                    <div class="info-card">
+                        <h3>PCA Analysis</h3>
+                        <div id="pca-stats">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization Gallery -->
+                <div class="visualization-gallery">
+                    <h3>Visualizations</h3>
+                    <div class="viz-grid" id="viz-grid">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div id="chat-section" class="section">
+                <h2><i class="fas fa-robot"></i> Analysis Assistant</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <i class="fas fa-robot"></i>
+                                <span>Hello! I'm your analysis assistant. Upload a file and run analysis to get started, then ask me anything about your results!</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" placeholder="Ask about your analysis results..." disabled>
+                        <button class="btn btn-primary" id="send-chat-btn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="chat-help">
+                        <p><strong>Try asking:</strong> "What do my QC metrics mean?", "Show me the top HVGs", "Explain the PCA results"</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
